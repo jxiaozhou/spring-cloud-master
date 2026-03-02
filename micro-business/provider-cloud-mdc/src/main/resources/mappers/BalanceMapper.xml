@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pupilary.provider.mapper.BalanceMapper">
+    <resultMap id="BaseResultMap" type="com.pupilary.provider.model.Balance">
+        <!--@mbg.generated-->
+        <!--@Table address-->
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="merchant_id" jdbcType="BIGINT" property="merchantId"/>
+        <result column="store_id" jdbcType="BIGINT" property="storeId"/>
+        <result column="mobile" jdbcType="VARCHAR" property="mobile"/>
+        <result column="user_id" jdbcType="BIGINT" property="userId"/>
+        <result column="order_sn" jdbcType="VARCHAR" property="orderSn"/>
+        <result column="amount" jdbcType="DECIMAL" property="amount"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="operator" jdbcType="VARCHAR" property="operator"/>
+        <result column="status" jdbcType="CHAR" property="status"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="version" jdbcType="INT" property="version"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, merchant_id, store_id, mobile, user_id, order_sn, amount, description, operator, status, create_time,
+        update_time, version
+    </sql>
+
+    <select id="queryBalanceByOrderSn" resultMap="BaseResultMap" parameterType="java.lang.String">
+        select * from mt_balance where order_sn = #{orderSn}
+    </select>
+</mapper>

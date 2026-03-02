@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 根据Spring Profile动态加载日志配置 -->
+
+    <springProperty scope="context" name="ACTIVE_PROFILE" source="spring.profiles.active" defaultValue="default"/>
+
+    <!-- 根据环境包含不同的配置文件 -->
+    <springProfile name="dev">
+        <include resource="logging/logback-dev.xml"/>
+    </springProfile>
+
+    <springProfile name="prod">
+        <include resource="logging/logback-prod.xml"/>
+    </springProfile>
+
+    <!-- 默认配置（当没有匹配的环境时） -->
+    <springProfile name="default">
+        <include resource="org/springframework/boot/logging/logback/base.xml"/>
+    </springProfile>
+
+    <!-- JMX配置器（生产环境监控） -->
+    <springProfile name="prod">
+        <jmxConfigurator/>
+    </springProfile>
+</configuration>

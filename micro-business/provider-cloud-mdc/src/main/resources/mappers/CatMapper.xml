@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pupilary.provider.mapper.CartMapper">
+    <resultMap id="BaseResultMap" type="com.pupilary.provider.model.Cart">
+        <!--@mbg.generated-->
+        <!--@Table address-->
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="user_id" jdbcType="BIGINT" property="userId"/>
+        <result column="merchant_id" jdbcType="BIGINT" property="merchantId"/>
+        <result column="store_id" jdbcType="BIGINT" property="storeId"/>
+        <result column="is_visitor" jdbcType="CHAR" property="isVisitor"/>
+        <result column="hang_no" jdbcType="VARCHAR" property="hangNo"/>
+        <result column="sku_id" jdbcType="BIGINT" property="skuId"/>
+        <result column="goods_id" jdbcType="BIGINT" property="goodsId"/>
+        <result column="num" jdbcType="INT" property="num"/>
+        <result column="status" jdbcType="CHAR" property="status"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="version" jdbcType="INT" property="version"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, user_id, merchant_id, store_id, is_visitor, hang_no, sku_id, goods_id, num, status, create_time, update_time, version
+    </sql>
+    
+    <delete id="deleteCartItem" parameterType="java.lang.Long">
+        delete from mt_cart where user_id = #{userId} and goods_id = #{goodsId} and sku_id = #{skuId}
+    </delete>
+
+    <delete id="clearCart" parameterType="java.lang.Long">
+        delete from mt_cart where  user_id = #{userId}
+    </delete>
+
+    <delete id="deleteCartByHangNo" parameterType="java.lang.String">
+        delete from mt_cart where hang_no = #{hangNo}
+    </delete>
+
+</mapper>
