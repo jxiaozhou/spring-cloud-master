@@ -1,0 +1,16 @@
+services:
+  gateway:
+    image: micro-cloud-gateway:1.0.0
+    container_name: micro-cloud-gateway
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - spring_cloud_nacos_username=nacos
+      - spring_cloud_nacos_password=123456
+      - spring_cloud_nacos_server-addr=192.168.0.200:8848
+volumes:
+  data:
+networks:
+  shared-network:
+    external: true

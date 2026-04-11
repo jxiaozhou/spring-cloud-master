@@ -1,0 +1,39 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: provider-cloud-mdc
+              uri: lb://provider-cloud-mdc   # lb:// 代表从 Nacos 中按服务名负载均衡
+              predicates:
+                - Path=/mdc/**        # 匹配 /order/** 的请求
+              filters:
+                - StripPrefix=1
+            - id: provider-cloud-uac
+              uri: lb://provider-cloud-uac
+              predicates:
+                - Path=/uac/**
+              filters:
+                - StripPrefix=1
+            - id: login
+              uri: lb://provider-cloud-uac
+              predicates:
+                - Path=/login
+                - Method=POST
+            - id: register
+              uri:  lb://provider-cloud-uac
+              predicates:
+                - Path=/register
+                - Method=POST
+            - id: logout
+              uri: lb://provider-cloud-uac
+              predicates:
+                - Path=/logout
+    nacos:
+      config:
+        server-addr: 192.168.0.200:8848
+      discovery:
+        username: nacos
+        password: 123456
+        server-addr: 192.168.0.200:8848
