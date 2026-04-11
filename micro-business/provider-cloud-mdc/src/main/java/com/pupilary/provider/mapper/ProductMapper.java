@@ -2,13 +2,12 @@ package com.pupilary.provider.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.pupilary.provider.model.Product;
-import org.springframework.stereotype.Repository;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * @author takesi
  */
-@Repository
+@Mapper
 public interface ProductMapper extends BaseMapper<Product> {
-
 
 }

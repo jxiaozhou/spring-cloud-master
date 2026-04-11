@@ -15,6 +15,7 @@
 
     <modules>
         <module>mybatis-boot-starter</module>
+        <module>auth-security-boot-starter</module>
     </modules>
 
     <dependencies>
@@ -23,6 +24,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>com.pupilary</groupId>
+                <artifactId>auth-security-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.pupilary</groupId>
                 <artifactId>mybatis-boot-starter</artifactId>

@@ -1,32 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.pupilary.provider.mapper.ProductMapper">
-    <resultMap id="BaseResultMap" type="com.pupilary.provider.model.Product">
+<mapper namespace="com.pupilary.provider.mapper.RegionMapper">
+    <resultMap id="BaseResultMap" type="com.pupilary.provider.model.Region">
         <!--@mbg.generated-->
         <!--@Table address-->
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="name" jdbcType="VARCHAR" property="name"/>
-        <result column="user_id" jdbcType="BIGINT" property="userId"/>
-        <result column="region_id" jdbcType="BIGINT" property="regionId"/>
-        <result column="mobile" jdbcType="VARCHAR" property="mobile"/>
-        <result column="comment" jdbcType="VARCHAR" property="comment"/>
-        <result column="is_default" jdbcType="BOOLEAN" property="isDefault"/>
-        <result column="deleted" jdbcType="BOOLEAN" property="deleted"/>
+        <result column="parent_id" jdbcType="BIGINT" property="parentId"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
         <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
         <result column="version" jdbcType="INTEGER" property="version"/>
     </resultMap>
     <sql id="Base_Column_List">
         <!--@mbg.generated-->
-        id, `name`, user_id, region_id, mobile, `comment`, is_default, deleted, create_time,
-        update_time, version
+        id, `name`, parent_id, `type`, create_time, update_time, version
     </sql>
 
-    <select id="queryAddressByUserId" resultType="java.util.List" parameterType="java.lang.Long">
-        select <include refid="Base_Column_List" />
-        from address
-        <where>
-            userId = #{userId}
-        </where>
-    </select>
 </mapper>

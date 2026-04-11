@@ -40,7 +40,7 @@
 		<project.build.locales>zh_CN</project.build.locales>
 		<java.version>17</java.version>
 		<spring-cloud.version>2025.0.0</spring-cloud.version>
-		<spring-cloud-alibaba.version>2023.0.1.0</spring-cloud-alibaba.version>
+		<spring-cloud-alibaba.version>2025.0.0.0</spring-cloud-alibaba.version>
 		<spring-ai.version>1.0.3</spring-ai.version>
 		<spring-ai-alibaba.version>1.0.0.2</spring-ai-alibaba.version>
 	</properties>
@@ -60,7 +60,6 @@
 			<artifactId>spring-boot-configuration-processor</artifactId>
 			<optional>true</optional>
 		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>

@@ -1,7 +1,6 @@
-package com.pupilary.properties;
+package com.pupilary.security.properties;
 
 import io.jsonwebtoken.security.Keys;
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import javax.crypto.SecretKey;
@@ -12,7 +11,6 @@ import java.util.List;
 /**
  * 白名单列表
  */
-@Data
 @ConfigurationProperties(prefix = "spring.custom.white")
 public class WhiteProperties implements Serializable {
 
@@ -24,4 +22,19 @@ public class WhiteProperties implements Serializable {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
+    public String getSecret() {
+        return secret;
+    }
+
+    public void setSecret(String secret) {
+        this.secret = secret;
+    }
+
+    public List<String> getIpaddr() {
+        return ipaddr;
+    }
+
+    public void setIpaddr(List<String> ipaddr) {
+        this.ipaddr = ipaddr;
+    }
 }

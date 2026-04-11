@@ -1,18 +1,19 @@
 server:
   port: 9000
-  tomcat:
-    remote:
-      remote-ip-header: x-forwared-for
-      protocol-header: x-forwared-proto
   servlet:
     encoding:
       charset: UTF-8
       enabled: true
       force: true
 spring:
+  application:
+    name: provider-cloud-mdc
   main:
     allow-bean-definition-overriding: true
-  jackson:
+  config:
+    import:
+      - classpath:bootstrap.yml
+  Jackson:
     date-format: "yyyy-MM-dd HH:mm:ss"
     time-zone: GMT+8
     deserialization:
@@ -26,7 +27,7 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     type: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:mysql://192.168.56.10:3306/db_mdc?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&zeroDateTimeBehavior=convertToNull&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://192.168.0.200:3306/db_huracan?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&zeroDateTimeBehavior=convertToNull&allowPublicKeyRetrieval=true
     username: root
     password: 123456
     hikari:
@@ -41,8 +42,7 @@ spring:
       add-mappings: false
 mybatis-plus:
   mapper-locations: classpath*:/mappers/*Mapper.xml
-  type-aliases-package: com.pupilary.provider.model.domain
-  type-enums-package: com.baomidou.springboot.entity.enums
+  type-aliases-package: com.pupilary.provider.model
   configuration:
     map-underscore-to-camel-case: true
     cache-enabled: true
@@ -52,3 +52,4 @@ mybatis-plus:
       id-type: auto
       logic-not-delete-value: 1
       logic-delete-value: 0
+      logic-delete-field: deleted

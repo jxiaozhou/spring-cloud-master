@@ -11,7 +11,7 @@ services:
       MYSQL_USER: n8n
       MYSQL_PASSWORD: 123456
     volumes: 
-      - mysql_data:/var/lib/mysql
+      - data:/var/lib/mysql
     ports: 
       - "3306:3306"
     networks: 
@@ -23,7 +23,7 @@ services:
       retries: 3
 
 volumes: 
-  mysql_data: 
+  data:
 
 networks: 
   shared-network: 

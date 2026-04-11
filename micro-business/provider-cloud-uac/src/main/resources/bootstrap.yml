@@ -1,3 +1,9 @@
 spring:
-  application:
-    name: provider-cloud-uac
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.0.200:8848
+      discovery:
+        username: nacos
+        password: 123456
+        server-addr: 192.168.0.200:8848
